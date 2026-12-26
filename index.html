@@ -75,13 +75,14 @@ function show(i) {
   j.points.forEach(p => el("li", p, ul));
   [...$("track").children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
 }
+c.jobs.sort((x, y) => y.start.localeCompare(x.start)); // newest first
 c.jobs.forEach((j, i) => {
   const b = el("button", j.client || j.company, $("track"));
   b.style.flex = `${date(j.end) - date(j.start)} 1 auto`;
   el("small", `${j.start.slice(0, 4)} to ${j.end ? j.end.slice(0, 4) : "now"}`, b);
   b.onclick = () => show(i);
 });
-show(c.jobs.length - 1);
+show(0);
 
 for (const [group, list] of Object.entries(c.skills)) {
   const row = el("div", "", $("skills")); row.className = "group";
