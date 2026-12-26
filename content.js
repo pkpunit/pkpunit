@@ -3,8 +3,8 @@ const content = {
   name: "Punit Kumar Pandey",
   role: "Senior Backend Engineer",
   location: "Bengaluru, India",
-  headline: "I build event-driven backends that hold up in production.",
-  summary: "7+ years designing and building cloud-native distributed systems across fintech, networking and telecom, mainly with Java, Spring Boot, Kafka, Kubernetes and AWS.",
+  headline: "Reliable backends, built for scale.",
+  summary: "Senior Backend Engineer with 8+ years building cloud-native, event-driven microservices across fintech, networking and telecom. I work mainly with Java, Spring Boot, Kafka, Kubernetes and AWS, with a focus on production reliability.",
   email: "pandeypunit897@gmail.com",
   linkedin: "https://www.linkedin.com/in/punit-kumar-pandey-037937119/",
   github: "https://github.com/pkpunit",
@@ -30,11 +30,12 @@ const content = {
   ],
 
   skills: {
-    "Languages and frameworks": ["Java", "Spring Boot", "Python", "Flask", "Hibernate", "REST", "gRPC", "GraphQL"],
-    "Data and messaging": ["Kafka", "Kafka Streams", "PostgreSQL", "MySQL", "Oracle", "ArangoDB", "ClickHouse"],
-    "Cloud and DevOps": ["AWS", "Kubernetes", "Docker", "Jenkins", "CI/CD", "Linux"],
-    "Observability": ["Grafana", "Prometheus", "Humio", "New Relic"],
-    "AI": ["LLM integration", "Tool-calling agents", "Prompt engineering", "Machine learning"]
+    "Languages and frameworks": ["Java", "J2EE", "Python", "Spring Boot", "Flask", "Hibernate", "REST APIs", "Microservices", "C", "C++", "gRPC", "GraphQL"],
+    "Distributed systems": ["Event-driven architecture", "Asynchronous processing", "System design"],
+    "Data and messaging": ["Kafka", "Kafka Streams", "PostgreSQL", "MySQL", "Oracle SQL", "NoSQL", "ArangoDB", "ClickHouse"],
+    "Cloud and DevOps": ["AWS", "Kubernetes", "Docker", "CI/CD", "Jenkins", "Git", "Maven", "SonarQube", "Linux"],
+    "Observability and reliability": ["Grafana", "Prometheus", "Humio", "New Relic", "Root-cause analysis", "Incident response", "On-call"],
+    "AI": ["Prompt engineering", "AI-agent development"]
   },
 
   // Add projects like: { name: "", about: "", link: "" }. Empty list hides the section.
