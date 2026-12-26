@@ -4,7 +4,7 @@ const content = {
   role: "Senior Backend Engineer",
   location: "Bengaluru, India",
   headline: "Reliable backends, built for scale.",
-  summary: "Senior Backend Engineer with 8+ years building cloud-native, event-driven microservices across fintech, networking and telecom. I work mainly with Java, Spring Boot, Kafka, Kubernetes and AWS, with a focus on production reliability.",
+  summary: "Senior Java Backend Engineer with 8+ years building event-driven microservices across fintech, networking and telecom. I work mainly with Java, Spring Boot, Kafka, REST APIs and SQL databases, deploy with Docker and Kubernetes, and care about reliable, well-tested code in production.",
   email: "pandeypunit897@gmail.com",
   linkedin: "https://www.linkedin.com/in/punit-kumar-pandey-037937119/",
   github: "https://github.com/pkpunit",
