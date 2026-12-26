@@ -6,8 +6,8 @@
 <title>Punit Kumar Pandey | Senior Backend Engineer</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6f8;--card:#fff;--ink:#14213d;--mute:#53627c;--teal:#0b6b77;--amber:#f2a93b}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1628;--card:#17223a;--ink:#eaf0f7;--mute:#a9b6cc;--teal:#58c4cf}}
+:root{--bg:#f6f7fb;--card:#fff;--ink:#171a2b;--mute:#5b6078;--teal:#4f46e5;--amber:#06b6a4;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0d17;--card:#161a2b;--ink:#eef0fb;--mute:#a6abc6;--teal:#9b9cff;--amber:#2dd4bf}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'Source Sans 3',sans-serif}
 main,header,footer{max-width:920px;margin:auto;padding:24px}
@@ -27,9 +27,18 @@ p{max-width:65ch}a{color:var(--teal);font-weight:600}
 .group span{display:inline-block;margin:0 16px 4px 0}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 @media(max-width:640px){#track{flex-direction:column}.group{grid-template-columns:1fr}}
+header{min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(2.6rem,8vw,5.2rem);background:linear-gradient(100deg,var(--ink) 30%,var(--teal),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(2rem,5vw,3rem);margin-top:110px}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:linear-gradient(90deg,var(--teal),var(--amber));transform-origin:left;transform:scaleX(0);z-index:9}
+.reveal{opacity:0;transform:translateY(48px) scale(.97);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+#track button,#detail{border-radius:10px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
+<div id="bar"></div>
 <header>
   <p id="who"></p>
   <h1 id="headline"></h1>
@@ -86,6 +95,22 @@ c.projects.forEach(p => {
 });
 $("projectsBox").hidden = !c.projects.length;
 $("foot").textContent = `© ${new Date().getFullYear()} ${c.name}`;
+
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Fade in on entering the screen and out on leaving, in both scroll directions
+const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("in", e.isIntersecting)), { rootMargin: "0px 0px -8% 0px" });
+document.querySelectorAll("main h2, #track, #detail, .group, #projects > *, #education").forEach(e => { e.classList.add("reveal"); io.observe(e); });
+const hero = document.querySelector("header");
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $("bar").style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  if (calm) return;
+  const p = Math.min(scrollY / hero.offsetHeight, 1);
+  hero.style.opacity = 1 - p;
+  hero.style.transform = `translateY(${p * 60}px) scale(${1 - p * .08})`;
+}
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 </script>
 </body>
 </html>
