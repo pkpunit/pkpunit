@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punit Kumar Pandey | Senior Backend Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#14213d;--mute:#53627c;--teal:#0b6b77;--amber:#f2a93b}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1628;--card:#17223a;--ink:#eaf0f7;--mute:#a9b6cc;--teal:#58c4cf}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 'Source Sans 3',sans-serif}
+main,header,footer{max-width:920px;margin:auto;padding:24px}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15;margin:0 0 16px}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);letter-spacing:-.02em}
+h2{font-size:1.8rem;margin-top:56px}
+p{max-width:65ch}a{color:var(--teal);font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.links a{border:2px solid var(--teal);border-radius:6px;padding:8px 18px;text-decoration:none}
+.links a:first-child{background:var(--teal);color:var(--bg)}
+#track{display:flex;gap:4px}
+#track button{min-width:0;padding:14px 8px;border:0;border-bottom:6px solid transparent;background:var(--card);color:var(--ink);font:600 1rem 'Source Sans 3',sans-serif;cursor:pointer;text-align:left}
+#track button[aria-pressed=true]{border-color:var(--amber)}
+#track small{display:block;color:var(--mute)}
+#detail{background:var(--card);padding:24px;margin-top:4px}
+.group{display:grid;grid-template-columns:220px 1fr;gap:12px;padding:12px 0;border-top:1px solid #8884}
+.group span{display:inline-block;margin:0 16px 4px 0}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(max-width:640px){#track{flex-direction:column}.group{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <p id="who"></p>
+  <h1 id="headline"></h1>
+  <p id="summary"></p>
+  <nav class="links" id="links"></nav>
+</header>
+<main>
+  <h2>Experience</h2>
+  <div id="track"></div>
+  <article id="detail" aria-live="polite"></article>
+  <h2>Skills</h2><div id="skills"></div>
+  <section id="projectsBox"><h2>Projects</h2><div id="projects"></div></section>
+  <h2>Education</h2><p id="education"></p>
+</main>
+<footer id="foot"></footer>
+<script src="content.js"></script>
+<script>
+const c = content, $ = id => document.getElementById(id);
+const el = (tag, text = "", parent) => { const e = document.createElement(tag); e.textContent = text; parent?.append(e); return e; };
+document.title = `${c.name} | ${c.role}`;
+$("who").textContent = `${c.name}, ${c.role} in ${c.location}`;
+for (const k of ["headline", "summary", "education"]) $(k).textContent = c[k];
+[["Email me", c.email && "mailto:" + c.email], ["LinkedIn", c.linkedin], ["GitHub", c.github], ["Download resume", c.resume]]
+  .forEach(([t, h]) => { if (h) el("a", t, $("links")).href = h; });
+
+const date = s => s ? new Date(s + "-01T00:00") : new Date();
+const label = s => s ? date(s).toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : "Present";
+function show(i) {
+  const j = c.jobs[i], d = $("detail");
+  d.replaceChildren();
+  el("h3", `${j.title}, ${j.company}${j.client ? " (client: " + j.client + ")" : ""}`, d);
+  el("p", `${label(j.start)} to ${label(j.end)}`, d);
+  const ul = el("ul", "", d);
+  j.points.forEach(p => el("li", p, ul));
+  [...$("track").children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+}
+c.jobs.forEach((j, i) => {
+  const b = el("button", j.client || j.company, $("track"));
+  b.style.flex = `${date(j.end) - date(j.start)} 1 auto`;
+  el("small", `${j.start.slice(0, 4)} to ${j.end ? j.end.slice(0, 4) : "now"}`, b);
+  b.onclick = () => show(i);
+});
+show(c.jobs.length - 1);
+
+for (const [group, list] of Object.entries(c.skills)) {
+  const row = el("div", "", $("skills")); row.className = "group";
+  el("strong", group, row);
+  const box = el("div", "", row);
+  list.forEach(s => el("span", s, box));
+}
+c.projects.forEach(p => {
+  el("h3", "", $("projects")).append(Object.assign(el("a", p.name), { href: p.link }));
+  el("p", p.about, $("projects"));
+});
+$("projectsBox").hidden = !c.projects.length;
+$("foot").textContent = `© ${new Date().getFullYear()} ${c.name}`;
+</script>
+</body>
+</html>
